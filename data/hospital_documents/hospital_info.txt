@@ -1,0 +1,36 @@
+SMART CARE HOSPITAL
+
+GENERAL INFORMATION
+Smart Care Hospital is a fictional multi-specialty hospital created for the Smart Hospital Assistant learning project.
+
+HOSPITAL SERVICES
+The hospital provides outpatient consultations, specialist consultations, general health checkups, diagnostic services, and emergency care.
+
+AVAILABLE DEPARTMENTS
+
+1. CARDIOLOGY
+Cardiology provides consultations for heart and cardiovascular-related conditions. Patients can contact the cardiology department for specialist consultations and heart health checkups.
+
+2. NEUROLOGY
+Neurology provides consultations for conditions involving the brain, spinal cord, and nervous system.
+
+3. ORTHOPEDICS
+Orthopedics provides consultations for bone, joint, muscle, and related musculoskeletal problems.
+
+4. DERMATOLOGY
+Dermatology provides consultations for skin, hair, and nail-related conditions.
+
+5. PEDIATRICS
+Pediatrics provides healthcare consultations for infants, children, and adolescents.
+
+OUTPATIENT DEPARTMENT (OPD)
+Patients can visit the outpatient department for scheduled consultations with specialists. Doctor availability and consultation timings must be confirmed through the hospital appointment desk.
+
+APPOINTMENT INFORMATION
+Patients can request appointments with doctors from the available departments. An appointment request must include the patient's name, preferred department, preferred doctor if known, and preferred date. Appointments are confirmed only after availability is checked and confirmation is provided by hospital staff.
+
+EMERGENCY SERVICES
+Patients experiencing severe chest pain, difficulty breathing, unconsciousness, severe bleeding, or other potentially life-threatening symptoms should seek emergency medical care immediately. They should not wait for an online chatbot response or routine appointment.
+
+IMPORTANT INFORMATION
+This document contains fictional hospital information for software development and RAG testing. It does not represent a real hospital. The assistant must not diagnose diseases, prescribe medication, or invent doctor names, fees, contact numbers, addresses, or operating hours. If information is not available in the hospital knowledge base, the assistant should clearly say that it does not have that information.
