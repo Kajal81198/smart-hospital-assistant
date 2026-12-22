@@ -3,6 +3,11 @@ import streamlit as st
 from config import APP_NAME
 from services.api_client import HospitalAPI
 
+import uuid
+
+if "conversation_id" not in st.session_state:
+    st.session_state.conversation_id = str(uuid.uuid4())
+
 # Page configuration
 st.set_page_config(
     page_title=APP_NAME,
@@ -79,6 +84,7 @@ if question:
 
             response = api.ask_question(
                 question,
+                conversation_id=st.session_state.conversation_id,
                 use_rag=st.session_state.use_rag
             )
 

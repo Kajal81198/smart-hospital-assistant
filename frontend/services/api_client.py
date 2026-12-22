@@ -25,7 +25,8 @@ class HospitalAPI:
                 "error": str(error)
             }
 
-    def ask_question(self, question, use_rag=True):
+    
+    def ask_question(self, question, conversation_id, use_rag=True):
 
         endpoint = "/ask" if use_rag else "/chat"
 
@@ -33,7 +34,8 @@ class HospitalAPI:
             response = requests.post(
                 f"{self.base_url}{endpoint}",
                 json={
-                    "question": question
+                    "question": question,
+                    "conversation_id": conversation_id
                 },
                 timeout=180
             )

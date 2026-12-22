@@ -1,14 +1,17 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import httpx
-from app.rag.rag_pipeline import generate_rag_response
+# from app.rag.rag_pipeline import generate_rag_response
+from app.agents.graph import hospital_graph
+
+from langchain_core.messages import HumanMessage
 
 # Create FastAPI application
 app = FastAPI(title="Smart Hospital Assistant")
 
 # Ollama configuration
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL_NAME = "llama3.2:1b"
+MODEL_NAME = "llama3.2:3b"
 
 
 # Hospital chatbot instructions
@@ -40,6 +43,7 @@ class ChatRequest(BaseModel):
 
 class AskRequest(BaseModel):
     question: str
+    conversation_id: str
 
 # Health check endpoint
 @app.get("/")
@@ -88,12 +92,45 @@ async def chat(request: ChatRequest):
         "answer": answer
     }
 
+#  this one is direct call reg
+# @app.post("/ask")
+# def ask_hospital(request: AskRequest):
 
+#     result = generate_rag_response(
+#         request.question
+#     )
+
+#     return result
+
+
+# LangGraph-powered hospital assistant endpoint
 @app.post("/ask")
 def ask_hospital(request: AskRequest):
+    
+    config = {
+        "configurable": {
+            "thread_id": request.conversation_id
+        }
+    }
 
-    result = generate_rag_response(
-        request.question
+    print(config, "config")
+
+    result = hospital_graph.invoke(
+        {
+            "question": request.question,
+            "intent": "",
+            "response": "",
+            "messages": [
+                HumanMessage(content=request.question)
+            ]
+        },
+    
+        config=config
     )
 
-    return result
+    return {
+        "conversation_id": request.conversation_id,
+        "question": request.question,
+        "intent": result["intent"],
+        "answer": result["response"]
+    }
