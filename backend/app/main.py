@@ -107,14 +107,18 @@ async def chat(request: ChatRequest):
 @app.post("/ask")
 def ask_hospital(request: AskRequest):
     
+    #this extremely important for conversation memory
     config = {
         "configurable": {
             "thread_id": request.conversation_id
         }
     }
 
+    # LangGraph uses this ID to retrieve the previous checkpoint associated with that conversation
     print(config, "config")
 
+    #hospital_graph is the compiled LangGraph workflow
+    #invoke - Execute this workflow using the supplied initial state.
     result = hospital_graph.invoke(
         {
             "question": request.question,
@@ -127,6 +131,15 @@ def ask_hospital(request: AskRequest):
     
         config=config
     )
+
+    # HumanMessage() is a LangChain message object representing a human's message.
+    # Why not simply use a string?
+    # Because LangChain and LangGraph support different message types, such as:
+    # - HumanMessage
+    # - AIMessage
+    # - SystemMessage
+    # These message objects help the system distinguish who said what.
+    # next updestand state.py first
 
     return {
         "conversation_id": request.conversation_id,

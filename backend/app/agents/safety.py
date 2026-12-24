@@ -1,6 +1,6 @@
 
 import re
-
+#python reguler expression library
 
 # Potential emergency symptom patterns
 EMERGENCY_PATTERNS = [

@@ -5,6 +5,22 @@ from app.rag.rag_pipeline import generate_rag_response
 from app.agents.state import HospitalState
 
 
+def general_agent(state: HospitalState):
+    question = state["question"].lower().strip()
+
+    greetings = ["hello", "hi", "hey", "good morning", "good afternoon"]
+
+    if question in greetings:
+        return {
+            "response": "Hello! Welcome to the hospital. How can I help you today?"
+        }
+
+    result = generate_rag_response(state["question"])
+
+    return {
+        "response": result["answer"]
+    }
+
 def hospital_info_agent(state: HospitalState):
 
     print("HOSPITAL INFO AGENT CALLED")

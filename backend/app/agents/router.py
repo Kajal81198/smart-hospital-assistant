@@ -57,6 +57,7 @@ def classify_intent(state: HospitalState):
    # Step 2: Get previous conversation messages
     conversation_history = state.get("messages", [])
 
+    # This is Python list slicing.
     # The latest message is already the current user question.
     # Exclude it here because we will append it separately.
     previous_messages = conversation_history[:-1]
@@ -65,6 +66,8 @@ def classify_intent(state: HospitalState):
     messages = []
 
     for message in previous_messages[-10:]:
+
+        # Takes only the last ten previous messages. Why? To avoid sending the entire conversation history to the model.
 
         if message.type == "human":
             role = "user"
@@ -81,49 +84,20 @@ def classify_intent(state: HospitalState):
         })
 
     # 4. Prepare instructions for the LLM
-    # system_prompt = """
-    # You are an intent classification assistant for a hospital.
-
-    # Classify the patient's question into exactly one of these categories:
-
-    # 1. emergency
-    #    The patient describes potentially life-threatening symptoms,
-    #    such as severe chest pain, difficulty breathing, unconsciousness,
-    #    severe bleeding, or other serious or rapidly worsening symptoms.
-
-    # 2. appointment
-    #    The patient wants to book, schedule, reschedule,
-    #    or cancel a doctor appointment.
-
-    # 3. hospital_info
-    #    The patient asks about hospital departments,
-    #    doctors, services, facilities, timings, or general information.
-
-    # Safety rules:
-    # - If the question describes a possible medical emergency,
-    #   choose emergency.
-    # - Do not diagnose the patient.
-    # - Return only valid JSON.
-    # - Do not include explanations outside JSON.
-
-    # Required JSON format:
-    # {
-    #     "intent": "hospital_info"
-    # }
-    # """
-
-
     system_prompt = """
     You are an intent classification assistant for a hospital.
 
     Classify the patient's latest question into exactly one of these categories:
 
-    1. emergency
+    1. general
+       Greetings, assistant identity, capabilities.
+
+    2. emergency
     The patient describes potentially life-threatening symptoms,
     such as severe chest pain, difficulty breathing, unconsciousness,
     severe bleeding, or other serious or rapidly worsening symptoms.
 
-    2. appointment
+    3. appointment
     The patient wants to perform an appointment-related action:
     - Book an appointment.
     - Schedule an appointment.
@@ -131,7 +105,7 @@ def classify_intent(state: HospitalState):
     - Cancel an appointment.
     - Check appointment availability or request a booking.
 
-    3. hospital_info
+    4. hospital_info
     The patient asks for information or explanations about:
     - Hospital departments, doctors, services, and facilities.
     - Hospital timings and general information.
@@ -142,7 +116,7 @@ def classify_intent(state: HospitalState):
     Important: Asking how appointments work is hospital_info,
     not appointment.
 
-    4. unknown
+    5. unknown
     The question is unrelated to hospital services or cannot
     be classified confidently.
 
@@ -177,6 +151,12 @@ def classify_intent(state: HospitalState):
 
     Question: Tell me a joke.
     Intent: unknown
+
+    Question	                    Expected intent
+    Hello	                            general
+    Who are you?	                    general
+    What hospital are you?	            general
+    Can you tell me your capabilities?	general
 
     Conversation context rules:
     - Use previous messages to understand follow-up questions.
@@ -236,12 +216,16 @@ def classify_intent(state: HospitalState):
             # 7. Extract and parse the LLM output
             llm_response = result["message"]["content"]
 
+            print("llm_response", llm_response)
+            
+            # json.loads() converts the JSON string into a Python dictionary.
             classification = json.loads(llm_response)
 
             intent = classification.get("intent")
 
             # 8. Validate the returned intent
             allowed_intents = [
+                "general",
                 "emergency",
                 "appointment",
                 "hospital_info",
