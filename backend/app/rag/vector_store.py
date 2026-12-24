@@ -34,6 +34,9 @@ def store_embeddings(chunks, embeddings):
     )
 
     # Create or access collection
+    # - hnsw: Refers to the HNSW (Hierarchical Navigable Small World) algorithm, which ChromaDB uses for approximate nearest-neighbor vector search.
+    # - space: Specifies which distance metric should be used.
+    # - cosine: Specifies cosine distance.
     collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
         metadata={

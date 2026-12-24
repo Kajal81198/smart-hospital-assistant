@@ -374,3 +374,9 @@ docker compose down -v
 ## Disclaimer
 
 This repository is an educational prototype using fictional hospital information. Do not use it to make medical decisions or handle real patient data. Emergency responses are simple configured messages and are not a substitute for emergency services or professional clinical assessment.
+
+testing Questions
+
+Where is the Cardiology department?
+Where can I find the heart department?
+What are hospital visiting hours?
